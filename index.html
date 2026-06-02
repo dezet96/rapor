@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aplikasi Perhitungan Nilai Rapor Seleksi SMK</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="badge">Seleksi SMK</p>
+        <h1>Aplikasi Perhitungan Nilai Rapor SMK</h1>
+        <p class="hero-text">
+          Hitung nilai rapor umum dan nilai industri/kelas industri berdasarkan pembobotan jurusan.
+        </p>
+      </div>
+      <div class="hero-card" aria-label="Ringkasan mode perhitungan">
+        <strong>2 Mode</strong>
+        <span>Rapor semua mapel</span>
+        <span>Industri berbobot</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="card form-card">
+        <div class="section-heading">
+          <div>
+            <h2>Data Siswa</h2>
+            <p>Isi identitas, pilih jurusan, lalu masukkan nilai semester 1 sampai 5.</p>
+          </div>
+        </div>
+
+        <form id="scoreForm" novalidate>
+          <div class="form-grid">
+            <label>
+              <span>Nama Siswa</span>
+              <input type="text" id="studentName" placeholder="Contoh: Asep Maulana" autocomplete="off" />
+            </label>
+
+            <label>
+              <span>NISN</span>
+              <input type="text" id="nisn" placeholder="Contoh: 0098765432" autocomplete="off" />
+            </label>
+
+            <label>
+              <span>Jurusan</span>
+              <select id="majorSelect">
+                <option value="">Pilih jurusan</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Jenis Perhitungan</span>
+              <select id="calculationType">
+                <option value="">Pilih jenis perhitungan</option>
+                <option value="rapor">Rapor - Semua Mapel</option>
+                <option value="industri">Industri / Kelas Industri</option>
+              </select>
+            </label>
+          </div>
+
+          <div id="modeInfo" class="mode-info" hidden></div>
+
+          <div class="table-toolbar">
+            <div>
+              <h2>Input Nilai</h2>
+              <p id="tableHint">Pilih jurusan dan jenis perhitungan terlebih dahulu.</p>
+            </div>
+            <button type="button" class="ghost-btn" id="fillExampleBtn">Isi Contoh</button>
+          </div>
+
+          <div id="errorBox" class="error-box" hidden></div>
+
+          <div class="table-wrap">
+            <table class="score-table" aria-label="Tabel input nilai rapor">
+              <thead id="inputTableHead"></thead>
+              <tbody id="inputTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="primary-btn">Hitung Nilai</button>
+            <button type="button" class="secondary-btn" id="resetBtn">Reset</button>
+            <button type="button" class="secondary-btn" id="printBtn" disabled>Cetak Hasil</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="resultSection" class="card result-card" hidden>
+        <div class="section-heading">
+          <div>
+            <h2>Hasil Perhitungan</h2>
+            <p>Ringkasan nilai akhir siswa berdasarkan mode yang dipilih.</p>
+          </div>
+        </div>
+
+        <div id="resultSummary" class="result-summary"></div>
+        <div id="semesterCards" class="semester-cards"></div>
+
+        <div class="detail-area">
+          <h3>Detail Perhitungan</h3>
+          <div class="table-wrap">
+            <table class="detail-table">
+              <thead id="detailTableHead"></thead>
+              <tbody id="detailTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
